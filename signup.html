@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign Up – Donation & Volunteering</title>
+
+<style>
+    :root{
+      --primary:#276ef1;
+      --primary-600:#1f59c1;
+      --bg:#eef3ff;
+      --card:#ffffff;
+      --text:#0e1724;
+      --muted:#6b7280;
+    }
+
+    [data-theme="dark"]{
+      --primary:#2b7cff;
+      --primary-600:#1b5fd6;
+      --bg:#071124;
+      --card:#0d1a2b;
+      --text:#e8edf7;
+      --muted:#9aa7bf;
+    }
+
+    body{
+      margin:0;
+      font-family:Inter, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+    }
+
+    .auth-container{
+      background:var(--card);
+      padding:32px;
+      border-radius:16px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.15);
+      width:350px;
+    }
+
+    h2{
+      margin-top:0;
+      text-align:center;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      margin-top:12px;
+      border-radius:10px;
+      border:1px solid #c9d2e3;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    .btn{
+      width:100%;
+      padding:12px;
+      margin-top:18px;
+      background:var(--primary);
+      border:none;
+      border-radius:12px;
+      color:white;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.25s;
+    }
+
+    .btn:hover{
+      background:var(--primary-600);
+      transform:translateY(-3px);
+    }
+
+    .switch-text{
+      margin-top:16px;
+      color:var(--muted);
+      text-align:center;
+      font-size:0.9rem;
+    }
+
+    a{
+      color:var(--primary);
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    #message{
+      text-align:center;
+      margin-top:12px;
+      font-size:0.9rem;
+    }
+
+    .success{ color:green; }
+    .error{ color:red; }
+
+    .toggle-theme{
+      margin-top:10px;
+      text-align:center;
+      cursor:pointer;
+      font-size:0.85rem;
+      color:var(--muted);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="auth-container fade-in">
+  <h2>Create an Account</h2>
+
+  <input id="name" type="text" placeholder="Full Name">
+  <input id="email" type="email" placeholder="Email Address">
+  <input id="password" type="password" placeholder="Password">
+  <input id="confirm" type="password" placeholder="Confirm Password">
+
+  <button class="btn" id="signupBtn">Sign Up</button>
+
+  <p id="message"></p>
+
+  <p class="switch-text">
+    Already have an account? <a href="login.html">Login</a>
+  </p>
+
+  <p class="toggle-theme" onclick="toggleTheme()">Toggle Light/Dark Mode</p>
+</div>
+
+<script>
+function toggleTheme(){
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === "light" ? "dark" : "light";
+}
+
+// ---------------- REAL WORKING SIGNUP FUNCTION ----------------
+document.getElementById("signupBtn").addEventListener("click", async () => {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm").value;
+  const msg = document.getElementById("message");
+
+  if (!name || !email || !password || !confirm) {
+    msg.textContent = "All fields are required!";
+    msg.className = "error";
+    return;
+  }
+
+  if (password !== confirm) {
+    msg.textContent = "Passwords do not match!";
+    msg.className = "error";
+    return;
+  }
+
+  try {
+    const res = await fetch("http://localhost:4000/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password })
+    });
+
+    const data = await res.json();
+
+    if (!data.success) {
+      msg.textContent = data.message;
+      msg.className = "error";
+    } else {
+      msg.textContent = "Signup successful! Redirecting...";
+      msg.className = "success";
+
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 1500);
+    }
+
+  } catch (err) {
+    msg.textContent = "Server error. Is backend running?";
+    msg.className = "error";
+  }
+});
+</script>
+
+</body>
+</html>

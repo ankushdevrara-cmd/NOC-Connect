@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Donation & Volunteering Connector — Home</title>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Internal styles (professional, responsive) -->
+  <style>
+    /* ---------- Theme variables (light + dark) ---------- */
+    :root{
+      --primary: #276ef1;
+      --primary-600: #1f59c1;
+      --accent: #163172;
+      --bg: #eef3ff;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --radius: 14px;
+      --shadow-sm: 0 3px 12px rgba(12, 32, 80, 0.08);
+      --shadow-md: 0 10px 30px rgba(12, 32, 80, 0.10);
+      --glass: rgba(255,255,255,0.6);
+    }
+
+    [data-theme="dark"]{
+      --primary: #2b7cff;
+      --primary-600: #1b5fd6;
+      --accent: #cfe0ff;
+      --bg: #071124;
+      --card: #071a2a;
+      --muted: #9aa7bf;
+      --glass: rgba(11,22,32,0.5);
+    }
+
+    /* ---------- Base ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    body{
+      background: var(--bg);
+      color: #0e1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      transition: background .25s ease, color .25s ease;
+      line-height:1.5;
+    }
+
+    a{color:inherit}
+    .container{max-width:1150px;margin:36px auto;padding:0 20px}
+
+    /* ---------- Navbar ---------- */
+    .navbar{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      padding:14px 20px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));
+      backdrop-filter: blur(6px);
+      border-radius:12px;
+      box-shadow: var(--shadow-sm);
+      margin:18px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--primary);
+      font-weight:700;font-size:1.05rem;
+    }
+    .nav-links{margin-left:auto;display:flex;gap:12px;align-items:center}
+    .nav-links a{
+      text-decoration:none;padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600;
+      transition:all .18s ease;
+    }
+    .nav-links a:hover{background:rgba(0,0,0,0.03);color:var(--primary-600);transform:translateY(-2px)}
+    .theme-toggle{
+      background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:10px;cursor:pointer;
+    }
+    .theme-toggle:hover{transform:translateY(-2px)}
+
+    /* ---------- Hero ---------- */
+    .hero{
+      position:relative;
+      margin-top:22px;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:var(--shadow-md);
+      display:grid;
+      grid-template-columns:1fr;
+      align-items:center;
+      min-height:320px;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background-image: url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=80');
+      background-size:cover;background-position:center;
+      filter: saturate(0.95) contrast(1.02);
+      transform: scale(1.02);
+      opacity:0.98;
+    }
+    .hero-overlay{
+      position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,25,50,0.28), rgba(10,25,50,0.48));
+      mix-blend-mode:multiply;
+    }
+    .hero-content{
+      position:relative;z-index:2;padding:40px; color:#fff;
+      display:flex;flex-direction:column;gap:12px;
+      max-width:900px;margin-left:36px;
+    }
+    .hero h1{font-size:2.1rem;margin:0;letter-spacing:-0.5px}
+    .hero p{margin:0;max-width:75%;opacity:0.95}
+    .hero-cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn-primary{background:linear-gradient(180deg,var(--primary),var(--primary-600));color:white;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:700;box-shadow:0 6px 20px rgba(39,110,241,0.22)}
+    .btn-ghost{background:rgba(255,255,255,0.12);color:white;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:700}
+
+    /* ---------- Quick categories ---------- */
+    .quick-cats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .cat-pill{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:var(--glass);backdrop-filter: blur(6px);color:#fff;text-decoration:none;font-weight:600}
+    .cat-emoji{font-size:18px}
+
+    /* ---------- Info cards ---------- */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow-sm)}
+    .card h3{margin:0 0 8px;color:var(--accent)}
+    .card p{margin:0;color:var(--muted)}
+
+    /* ---------- Footer ---------- */
+    footer{
+      margin-top:34px;padding:28px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.02));
+      box-shadow:var(--shadow-sm);
+      display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin:28px;
+    }
+    .footer-left{color:var(--muted)}
+    .socials a{text-decoration:none;margin-left:8px;color:var(--muted);font-weight:700}
+    .small{font-size:0.92rem;color:var(--muted)}
+
+    /* ---------- Utilities & responsiveness ---------- */
+    @media(max-width:980px){ .grid{grid-template-columns:repeat(2,1fr)} .hero p{max-width:100%} }
+    @media(max-width:680px){
+      .container{padding:0 12px;margin:18px auto}
+      .navbar{margin:8px}
+      .grid{grid-template-columns:1fr}
+      .hero{min-height:420px}
+      .hero-content{padding:22px;margin-left:18px}
+      .hero h1{font-size:1.6rem}
+      .card p{font-size:0.95rem}
+      .nav-links{display:none}
+    }
+    /* ---------- Responsive Fixes ---------- */
+
+/* Tablets & medium screens */
+@media (max-width: 1020px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .navbar {
+    gap: 10px;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 760px) {
+
+  /* NAVIGATION */
+  .nav-links {
+    display: none;
+  }
+
+  .navbar {
+    padding: 12px 14px;
+    margin: 10px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 360px;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding: 22px;
+    margin-left: 0;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+  }
+
+  .hero p {
+    max-width: 100%;
+    font-size: 0.95rem;
+  }
+
+  /* CARDS / GRID */
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  /* FOOTER */
+  .global-footer {
+    margin: 40px 12px 12px;
+    padding: 25px 18px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-left p {
+    max-width: 100%;
+  }
+
+  /* CONTACT PAGE FIX */
+  iframe {
+    height: 240px !important;
+  }
+
+  /* DONATION BUTTONS */
+  .donate-card {
+    padding: 18px;
+  }
+
+  .donate-card h3 {
+    font-size: 1.1rem;
+  }
+
+  /* DASHBOARD CHART */
+  #donationChart {
+    height: 160px !important;
+  }
+
+  .chart-card {
+    height: 240px !important;
+  }
+}
+
+/* Extra Small Screens */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.4rem;
+  }
+  .btn-primary, .btn-ghost {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+}
+#logoutLink {
+  color: var(--muted, #cbd5e1);   /* same as other links */
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 12px;
+  transition: 0.25s;
+}
+
+#logoutLink:hover {
+  color: var(--primary, #276ef1);
+  transform: translateY(-2px);
+}
+
+
+  </style>
+</head>
+<body data-theme="light">
+
+
+  <!-- NAV & BRAND -->
+  <div style="padding:12px 20px">
+    <div class="navbar container" role="navigation" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <!-- small SVG icon -->
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1.5" y="4" width="21" height="16" rx="3" fill="#276ef1"></rect>
+          <path d="M7 10h10M7 14h6" stroke="white" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+        🌐 NGO Connect
+      </a>
+
+      <div class="nav-links" aria-hidden="false">
+        <a href="index.html">Home</a>
+        <a href="ngos.html">NGOs</a>
+        <a href="donate.html">Donate</a>
+        <a href="volunteer.html">Volunteer</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="about.html">About</a>
+        <li><a href="#" id="logoutLink">Logout</a></li>
+
+
+
+      </div>
+
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container" role="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Intro hero">
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <h1>Help. Donate. Volunteer. Connect with trusted NGOs.</h1>
+        <p>Find verified organizations by cause, discover volunteer roles near you, and be guided to official donation pages. We do not process donations — we connect you to real NGO websites safely.</p>
+
+        <div class="hero-cta">
+          <a class="btn-primary" href="ngos.html">Explore NGOs</a>
+          <a class="btn-ghost" href="donate.html">Find Donation Links</a>
+        </div>
+
+        <div class="quick-cats" aria-label="Quick categories">
+          <a class="cat-pill" href="ngos.html#education"><span class="cat-emoji">📘</span> Education</a>
+          <a class="cat-pill" href="ngos.html#food"><span class="cat-emoji">🍎</span> Food</a>
+          <a class="cat-pill" href="ngos.html#health"><span class="cat-emoji">🩺</span> Health</a>
+          <a class="cat-pill" href="ngos.html#housing"><span class="cat-emoji">🏠</span> Housing</a>
+          <a class="cat-pill" href="ngos.html#women"><span class="cat-emoji">♀️</span> Women</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK STATS / CARDS -->
+    <section class="grid" aria-label="Quick information">
+      <div class="card">
+        <h3>Verified NGOs</h3>
+        <p>We link to official NGO websites and label verified organizations so you can donate with confidence.</p>
+      </div>
+
+      <div class="card">
+        <h3>Local Volunteer Roles</h3>
+        <p>Find volunteer opportunities by region and skill — teaching, medical support, food distribution, and more.</p>
+      </div>
+
+      <div class="card">
+        <h3>Donation Guidance</h3>
+        <p>Get tips for safe donations and direct links to NGO donation pages. Avoid scams and check verification badges.</p>
+      </div>
+    </section>
+
+    <!-- MORE INFO -->
+    <section class="section-box" style="margin-top:26px">
+      <h2>How to use this site</h2>
+      <ul>
+        <li>Explore the NGO directory to read about organizations and visit official sites.</li>
+        <li>Use the Donate page to quickly find donation links by cause.</li>
+        <li>Check volunteer opportunities and apply via the contact links provided.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">
+      <div style="font-weight:700;color:var(--primary)">Donation & Volunteering Connector</div>
+      <div class="small" style="margin-top:6px">Connecting you to trusted NGOs. We do not accept payments or act as an intermediary.</div>
+    </div>
+
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <div class="small">Contact: <a href="mailto:hello@connector.example">hello@connector.example</a></div>
+      <div class="socials" aria-label="social links">
+        <a href="#" aria-label="Twitter">TW</a>
+        <a href="#" aria-label="LinkedIn">IN</a>
+        <a href="#" aria-label="GitHub">GH</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Small script: dark-mode toggle -->
+  <script>
+    
+  if (!localStorage.getItem("loggedInUser")) {
+      // User is NOT logged in → send to login page
+      window.location.href = "login.html";
+  }
+
+
+    (function(){
+      const btn = document.getElementById('themeToggle');
+      const root = document.documentElement;
+      // initialize from localStorage if present
+      const saved = localStorage.getItem('site-theme');
+      if(saved) document.body.setAttribute('data-theme', saved);
+
+      function updateIcon(){
+        const theme = document.body.getAttribute('data-theme') || 'light';
+        btn.textContent = theme === 'light' ? '🌙' : '☀️';
+      }
+
+      btn.addEventListener('click', () => {
+        const current = document.body.getAttribute('data-theme') || 'light';
+        const next = current === 'light' ? 'dark' : 'light';
+        document.body.setAttribute('data-theme', next);
+        localStorage.setItem('site-theme', next);
+        updateIcon();
+      });
+
+      // set initial icon
+      updateIcon();
+    })();
+    
+
+document.getElementById("logoutLink").addEventListener("click", () => {
+    localStorage.removeItem("user");
+    alert("Logged out successfully!");
+    window.location.href = "login.html";
+});
+
+
+
+  </script>
+</body>
+</html>

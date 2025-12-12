@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+
+<style>
+/* ---------- Theme variables (light + dark) ---------- */
+:root{
+  --primary: #276ef1;
+  --primary-600: #1f59c1;
+  --accent: #163172;
+  --bg: #eef3ff;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --radius: 14px;
+  --shadow-sm: 0 3px 12px rgba(12, 32, 80, 0.08);
+  --shadow-md: 0 10px 30px rgba(12, 32, 80, 0.10);
+}
+
+[data-theme="dark"]{
+  --primary: #2b7cff;
+  --primary-600: #1b5fd6;
+  --accent: #cfe0ff;
+  --bg: #071124;
+  --card: #071a2a;
+  --muted: #9aa7bf;
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background: var(--bg);
+  color:#0e1724;
+  font-family:Inter, system-ui;
+  transition: background .25s ease, color .25s ease;
+}
+a{color:inherit;text-decoration:none;}
+.container{max-width:1150px;margin:36px auto;padding:0 20px}
+
+/* ---------- Navbar ---------- */
+.navbar{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:14px 20px;
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(6px);
+  border-radius:12px;
+  box-shadow: var(--shadow-sm);
+  margin:18px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--primary);
+  font-weight:700;
+  font-size:1.05rem;
+}
+.nav-links{
+  margin-left:auto;
+  display:flex;
+  gap:12px;
+}
+.nav-links a{
+  padding:8px 12px;
+  border-radius:10px;
+  color:var(--muted);
+  font-weight:600;
+  transition:0.2s;
+}
+.nav-links a:hover{
+  background:rgba(0,0,0,0.06);
+  color:var(--primary-600);
+}
+.theme-toggle{
+  background:transparent;
+  border:1px solid rgba(0,0,0,0.06);
+  padding:8px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* ---------- Contact Section ---------- */
+.contact-card{
+  background:var(--card);
+  padding:24px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  margin-top:30px;
+}
+
+.contact-card h2{
+  color:var(--accent);
+  margin-top:0;
+}
+
+.contact-info p{
+  color:var(--muted);
+  margin:6px 0;
+}
+
+/* Map Box */
+.map-box{
+  width:100%;
+  margin-top:20px;
+  height:260px;
+  overflow:hidden;
+  border-radius:12px;
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:700px){
+  .container{padding:0 12px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <a href="index.html" class="brand">🌐 NGO Connect</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="ngo.html">NGOs</a>
+    <a href="donate.html">Donate</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="contact.html">Contact</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <h1>Contact Us</h1>
+  <p style="color:var(--muted);margin-bottom:20px;">
+    Reach out to us for any questions, collaborations, or information.
+  </p>
+
+  <div class="contact-card">
+
+    <h2>📍 Contact Details</h2>
+
+    <div class="contact-info">
+      <p><strong>Email:</strong> support@ngoconnect.org</p>
+      <p><strong>Phone:</strong> +91 844 841 9829</p>
+      <p><strong>Address:</strong> Christ Residence, Lavasa, Pune</p>
+    </div>
+
+    <h2 style="margin-top:24px;">🗺️ Find Us</h2>
+
+    <div class="map-box">
+      <!-- Updated Map: Lavasa, Pune -->
+      <iframe 
+        width="100%" height="260" style="border:0;"
+        src="https://maps.google.com/maps?q=Lavasa%20Pune&t=&z=13&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+    </div>
+
+  </div>
+
+</div>
+
+<script>  
+  
+  if (!localStorage.getItem("loggedInUser")) {
+      // User is NOT logged in → send to login page
+      window.location.href = "login.html";
+  }
+
+
+/* ---- Dark / Light Mode ---- */
+function toggleTheme(){
+  let html = document.documentElement;
+  html.setAttribute("data-theme",
+    html.getAttribute("data-theme") === "light" ? "dark" : "light"
+  );
+}
+</script>
+
+</body>
+</html>

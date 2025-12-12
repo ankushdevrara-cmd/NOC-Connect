@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login – Donation & Volunteering</title>
+
+<style>
+    :root{
+      --primary:#276ef1;
+      --primary-600:#1f59c1;
+      --bg:#eef3ff;
+      --card:#ffffff;
+      --text:#0e1724;
+      --muted:#6b7280;
+    }
+
+    [data-theme="dark"]{
+      --primary:#2b7cff;
+      --primary-600:#1b5fd6;
+      --bg:#071124;
+      --card:#0d1a2b;
+      --text:#e8edf7;
+      --muted:#9aa7bf;
+    }
+
+    body{
+      margin:0;
+      font-family:Inter, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+    }
+
+    .auth-container{
+      background:var(--card);
+      padding:32px;
+      border-radius:16px;
+      width:350px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.15);
+    }
+
+    h2{
+      text-align:center;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      margin-top:12px;
+      border-radius:10px;
+      border:1px solid #c9d2e3;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    .btn{
+      width:100%;
+      padding:12px;
+      margin-top:18px;
+      background:var(--primary);
+      border:none;
+      border-radius:12px;
+      color:white;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.25s;
+    }
+
+    .btn:hover{
+      background:var(--primary-600);
+      transform:translateY(-3px);
+    }
+
+    .switch-text{
+      color:var(--muted);
+      text-align:center;
+      margin-top:16px;
+      font-size:0.9rem;
+    }
+
+    a{
+      color:var(--primary);
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .toggle-theme{
+      margin-top:10px;
+      text-align:center;
+      cursor:pointer;
+      font-size:0.85rem;
+      color:var(--muted);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="auth-container fade-in">
+  <h2>Welcome Back</h2>
+
+  <input id="emailInput" type="email" placeholder="Email Address">
+  <input id="passInput" type="password" placeholder="Password">
+
+  <button class="btn" id="loginBtn">Login</button>
+
+  <p class="switch-text">
+    Don’t have an account? <a href="signup.html">Sign Up</a>
+  </p>
+
+  <p class="toggle-theme" onclick="toggleTheme()">Toggle Light/Dark Mode</p>
+</div>
+
+<script>
+function toggleTheme(){
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === "light" ? "dark" : "light";
+}
+
+// ---------------- LOGIN FUNCTION ----------------
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("emailInput").value;
+  const password = document.getElementById("passInput").value;
+
+  if (!email || !password) {
+    alert("Please enter email and password.");
+    return;
+  }
+
+  try {
+    const res = await fetch("http://localhost:4000/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+
+    if (!data.success) {
+      alert(data.message);
+    } else {
+      alert("Login successful!");
+
+      // IMPORTANT: Save correct key
+      localStorage.setItem("loggedInUser", JSON.stringify(data.user));
+
+      // redirect to home/dashboard
+      window.location.href = "index.html"; 
+    }
+  } catch (err) {
+    alert("Cannot connect to server. Is backend running?");
+  }
+});
+</script>
+
+</body>
+</html>

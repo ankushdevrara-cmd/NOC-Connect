@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NGO Directory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* ---------- Theme variables (same as index.html) ---------- */
+:root{
+  --primary: #276ef1;
+  --primary-600: #1f59c1;
+  --accent: #163172;
+  --bg: #eef3ff;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --radius: 14px;
+  --shadow-sm: 0 3px 12px rgba(12, 32, 80, 0.08);
+  --shadow-md: 0 10px 30px rgba(12, 32, 80, 0.10);
+  --glass: rgba(255,255,255,0.6);
+}
+
+[data-theme="dark"]{
+  --primary: #2b7cff;
+  --primary-600: #1b5fd6;
+  --accent: #cfe0ff;
+  --bg: #071124;
+  --card: #071a2a;
+  --muted: #9aa7bf;
+  --glass: rgba(11,22,32,0.5);
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+body{
+  background: var(--bg);
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto;
+  transition: background .25s ease, color .25s ease;
+  color:#0e1724;
+}
+.container{max-width:1150px;margin:36px auto;padding:0 20px}
+
+/* ---------- Navbar ---------- */
+.navbar{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:14px 20px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));
+  backdrop-filter: blur(6px);
+  border-radius:12px;
+  box-shadow: var(--shadow-sm);
+  margin:18px;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--primary);
+  font-weight:700;font-size:1.05rem;
+}
+.nav-links{margin-left:auto;display:flex;gap:12px;align-items:center}
+.nav-links a{
+  text-decoration:none;padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600;
+  transition:all .18s ease;
+}
+.nav-links a:hover{
+  background:rgba(0,0,0,0.03);
+  color:var(--primary-600);
+  transform:translateY(-2px)
+}
+.theme-toggle{
+  background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:10px;cursor:pointer;
+}
+.theme-toggle:hover{transform:translateY(-2px)}
+
+/* ---------- Filters ---------- */
+.filters{
+  text-align:center;
+  margin:26px 0;
+}
+.filters button{
+  padding:10px 16px;
+  margin:6px;
+  background:var(--primary);
+  border:none;
+  color:white;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.filters button:hover{
+  background:var(--primary-600);
+  transform:translateY(-3px);
+}
+
+/* ---------- Cards ---------- */
+.ngo-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:20px;
+}
+.ngo-card{
+  background:var(--card);
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  transition:0.25s;
+}
+.ngo-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-md);
+}
+.ngo-card h3{margin:0 0 8px;color:var(--primary)}
+.ngo-card p{margin:0 0 16px;color:var(--muted)}
+
+.visit-btn{
+  background:linear-gradient(180deg,var(--primary),var(--primary-600));
+  color:white;
+  padding:10px 14px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:700;
+  font-size:0.9rem;
+  display:inline-block;
+  box-shadow:0 5px 14px rgba(39,110,241,0.18);
+}
+.visit-btn:hover{
+  transform:translateY(-3px);
+}
+
+/* ---------- Footer ---------- */
+footer{
+  margin-top:34px;padding:28px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.02));
+  box-shadow:var(--shadow-sm);
+  display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin:28px;
+}
+.footer-left{color:var(--muted)}
+.socials a{text-decoration:none;margin-left:8px;color:var(--muted);font-weight:700}
+
+/* ---------- Responsive ---------- */
+@media(max-width:680px){
+  .nav-links{display:none}
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <a class="brand" href="index.html">🌐 NGO Connect</a>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="ngos.html">NGOs</a>
+    <a href="donate.html">Donate</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="contact.html">Contact</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="container">
+  <h1 style="text-align:center;color:var(--accent);">Explore NGOs</h1>
+  <p style="text-align:center;color:var(--muted);margin-top:8px;">Browse verified Indian and Global NGOs working for social impact.</p>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button onclick="filterNGOs('all')">All</button>
+    <button onclick="filterNGOs('education')">Education</button>
+    <button onclick="filterNGOs('food')">Food & Hunger</button>
+    <button onclick="filterNGOs('health')">Health</button>
+    <button onclick="filterNGOs('housing')">Housing</button>
+    <button onclick="filterNGOs('global')">Global NGOs</button>
+  </div>
+
+  <!-- NGO CARDS -->
+  <div class="ngo-list">
+
+    <!-- Indian NGOs -->
+    <div class="ngo-card" data-category="education">
+      <h3>Teach For India</h3>
+      <p>Working to eliminate educational inequity across India.</p>
+      <a class="visit-btn" href="https://www.teachforindia.org" target="_blank">Visit Website</a>
+    </div>
+
+    <div class="ngo-card" data-category="food">
+      <h3>Akshaya Patra Foundation</h3>
+      <p>Runs India’s largest NGO mid-day meal program.</p>
+      <a class="visit-btn" href="https://www.akshayapatra.org" target="_blank">Visit Website</a>
+    </div>
+
+    <div class="ngo-card" data-category="health">
+      <h3>CRY – Child Rights & You</h3>
+      <p>Supports child healthcare and protection programs.</p>
+      <a class="visit-btn" href="https://www.cry.org" target="_blank">Visit Website</a>
+    </div>
+
+    <div class="ngo-card" data-category="housing">
+      <h3>Habitat for Humanity India</h3>
+      <p>Helping build safe, affordable homes for low-income families.</p>
+      <a class="visit-btn" href="https://habitatindia.in" target="_blank">Visit Website</a>
+    </div>
+
+    <div class="ngo-card" data-category="education">
+      <h3>Pratham</h3>
+      <p>Improving primary education through innovative programs.</p>
+      <a class="visit-btn" href="https://www.pratham.org" target="_blank">Visit Website</a>
+    </div>
+
+    <!-- Global NGOs -->
+    <div class="ngo-card" data-category="global">
+      <h3>UNICEF</h3>
+      <p>Protecting children's health, education, and rights globally.</p>
+      <a class="visit-btn" href="https://www.unicef.org" target="_blank">Visit Website</a>
+    </div>
+
+    <div class="ngo-card" data-category="global">
+      <h3>WHO Foundation</h3>
+      <p>Supporting global health development initiatives.</p>
+      <a class="visit-btn" href="https://who.foundation" target="_blank">Visit Website</a>
+    </div>
+
+    <div class="ngo-card" data-category="global">
+      <h3>Red Cross</h3>
+      <p>International emergency relief and humanitarian aid.</p>
+      <a class="visit-btn" href="https://www.icrc.org" target="_blank">Visit Website</a>
+    </div>
+
+    <div class="ngo-card" data-category="global">
+      <h3>Save the Children</h3>
+      <p>Working for children’s welfare in 100+ countries.</p>
+      <a class="visit-btn" href="https://www.savethechildren.net" target="_blank">Visit Website</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2025 Donation Connector • All Rights Reserved</div>
+  <div class="socials">
+    <a href="#">Instagram</a>
+    <a href="#">Twitter</a>
+    <a href="#">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  
+  if (!localStorage.getItem("loggedInUser")) {
+      // User is NOT logged in → send to login page
+      window.location.href = "login.html";
+  }
+
+
+/* Dark Mode Toggle */
+function toggleTheme(){
+  const body = document.body;
+  const current = body.getAttribute("data-theme");
+  body.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+}
+
+/* Filtering Function */
+function filterNGOs(category){
+  const cards = document.querySelectorAll(".ngo-card");
+  cards.forEach(card=>{
+    card.style.display = (category==="all" || card.dataset.category===category)
+      ? "block"
+      : "none";
+  });
+}
+</script>
+
+</body>
+</html>

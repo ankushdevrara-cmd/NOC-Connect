@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us | NGO Connect</title>
+
+  <style>
+    :root{
+      --primary: #276ef1;
+      --primary-600: #1f59c1;
+      --accent: #163172;
+      --bg: #eef3ff;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --shadow-sm: 0 3px 12px rgba(12,32,80,0.08);
+      --shadow-md: 0 10px 30px rgba(12,32,80,0.10);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"]{
+      --primary: #2b7cff;
+      --primary-600: #1b5fd6;
+      --accent: #cfe0ff;
+      --bg: #071124;
+      --card: #071a2a;
+      --muted: #9aa7bf;
+    }
+
+    body{
+      margin:0;
+      font-family:Inter, sans-serif;
+      background:var(--bg);
+      transition:background .25s ease, color .25s ease;
+    }
+
+    .navbar{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      padding:15px 25px;
+      background:var(--card);
+      border-radius:12px;
+      margin:18px;
+      box-shadow:var(--shadow-sm);
+    }
+    .brand{font-size:1.3rem;font-weight:700;color:var(--primary);text-decoration:none}
+    .nav-links{margin-left:auto;display:flex;gap:14px}
+    .nav-links a{
+      text-decoration:none;color:var(--muted);
+      padding:8px 12px;border-radius:10px;font-weight:600;
+      transition:.2s;
+    }
+    .nav-links a:hover{
+      background:rgba(0,0,0,0.04);transform:translateY(-2px);color:var(--primary);
+    }
+    .theme-toggle{
+      padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.1);
+      background:var(--card);cursor:pointer;
+    }
+
+    .container{
+      max-width:1100px;margin:40px auto;padding:0 20px;
+    }
+
+    .title{
+      text-align:center;margin-bottom:40px;
+    }
+    .title h1{
+      margin:0;
+      color:var(--accent);
+      font-size:2.2rem;
+    }
+    .title p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:1.05rem;
+    }
+
+    .section-card{
+      background:var(--card);
+      padding:25px;
+      margin-bottom:25px;
+      border-radius:12px;
+      box-shadow:var(--shadow-sm);
+    }
+    .section-card h2{
+      margin-top:0;
+      color:var(--accent);
+    }
+    .section-card p{
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    footer{
+      margin-top:45px;padding:25px;text-align:center;color:var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🔒 LOGIN PROTECTION SCRIPT -->
+<script>
+  const currentPage = window.location.pathname.split("/").pop();
+  const publicPages = ["login.html", "signup.html", "index.html"];
+
+  if (!localStorage.getItem("loggedInUser") && !publicPages.includes(currentPage)) {
+      window.location.href = "login.html";
+  }
+</script>
+
+  <div class="navbar">
+    <a class="brand" href="index.html">🌐 NGO Connect</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="ngos.html">NGOs</a>
+      <a href="donate.html">Donate</a>
+      <a href="volunteer.html">Volunteer</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About</a>
+      <a href="#" id="navLogout" style="display:none;" onclick="logout()">Logout</a>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+  </div>
+
+  <div class="container">
+
+    <div class="title">
+      <h1>About NGO Connect</h1>
+      <p>Making it easier for everyone to support the change they care about.</p>
+    </div>
+
+    <div class="section-card">
+      <h2>Our Mission</h2>
+      <p>
+        NGO Connect aims to simplify how people discover NGOs, contribute to meaningful causes,
+        and find opportunities to volunteer. We bring transparency and easy access to organizations
+        trying to create a positive impact.
+      </p>
+    </div>
+
+    <div class="section-card">
+      <h2>Our Vision</h2>
+      <p>
+        We want to build the largest trusted platform where donors, volunteers, and NGOs come together 
+        to solve problems — from education and healthcare to disaster relief and environmental protection.
+      </p>
+    </div>
+
+    <div class="section-card">
+      <h2>Why We Built This</h2>
+      <p>
+        Many people want to donate or volunteer but often struggle with:
+        <br><br>
+        • Finding genuine NGOs<br>
+        • Understanding what each organization does<br>
+        • Donating safely<br>
+        • Tracking social impact  
+        <br><br>
+        NGO Connect solves this by bringing verified NGOs and transparent details to one place.
+      </p>
+    </div>
+
+  </div>
+
+  <footer>© 2025 NGO Connect — All Rights Reserved</footer>
+
+<script>
+  // Theme Switching
+  function toggleTheme(){
+    const html = document.documentElement;
+    html.setAttribute("data-theme",
+      html.getAttribute("data-theme")==="dark" ? "light" : "dark"
+    );
+  }
+
+  // Logout System
+  function logout(){
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  // Hide login/signup when logged in
+  const loggedIn = localStorage.getItem("loggedInUser");
+  if (loggedIn) {
+    document.getElementById("navLogin").style.display = "none";
+    document.getElementById("navSignup").style.display = "none";
+    document.getElementById("navLogout").style.display = "inline-block";
+  }
+</script>
+
+</body>
+</html>

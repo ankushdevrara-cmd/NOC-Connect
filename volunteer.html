@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteer Opportunities</title>
+
+<style>
+/* ---------- Theme variables (light + dark) ---------- */
+:root{
+  --primary: #276ef1;
+  --primary-600: #1f59c1;
+  --accent: #163172;
+  --bg: #eef3ff;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --radius: 14px;
+  --shadow-sm: 0 3px 12px rgba(12, 32, 80, 0.08);
+  --shadow-md: 0 10px 30px rgba(12, 32, 80, 0.10);
+  --glass: rgba(255,255,255,0.6);
+}
+
+[data-theme="dark"]{
+  --primary: #2b7cff;
+  --primary-600: #1b5fd6;
+  --accent: #cfe0ff;
+  --bg: #071124;
+  --card: #071a2a;
+  --muted: #9aa7bf;
+  --glass: rgba(11,22,32,0.5);
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background: var(--bg);
+  color:#0e1724;
+  font-family:Inter, system-ui;
+  transition: background .25s ease, color .25s ease;
+}
+a{color:inherit}
+.container{max-width:1150px;margin:36px auto;padding:0 20px}
+
+/* ---------- Navbar ---------- */
+.navbar{
+  display:flex;align-items:center;gap:18px;
+  padding:14px 20px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));
+  backdrop-filter: blur(6px);
+  border-radius:12px;
+  box-shadow: var(--shadow-sm);
+  margin:18px;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;text-decoration:none;
+  color:var(--primary);font-weight:700;font-size:1.05rem;
+}
+.nav-links{margin-left:auto;display:flex;gap:12px}
+.nav-links a{
+  text-decoration:none;padding:8px 12px;border-radius:10px;
+  color:var(--muted);font-weight:600;transition:0.2s;
+}
+.nav-links a:hover{background:rgba(0,0,0,0.06);color:var(--primary-600)}
+.theme-toggle{
+  background:transparent;border:1px solid rgba(0,0,0,0.06);
+  padding:8px;border-radius:10px;cursor:pointer;
+}
+
+/* -------- Search Bar -------- */
+.search-box{
+  margin-top:20px;
+  display:flex;gap:10px;
+}
+.search-box input{
+  flex:1;padding:12px;border-radius:12px;border:1px solid #ccc;
+  font-size:1rem;outline:none;
+}
+.search-box button{
+  padding:12px 16px;
+  background:var(--primary);color:white;border:none;border-radius:12px;
+  cursor:pointer;font-weight:600;
+}
+
+/* ---------- Volunteer Grid ---------- */
+.grid{
+  margin-top:28px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+}
+.card h3{margin:0;color:var(--accent)}
+.card p{color:var(--muted)}
+
+.btn{
+  display:inline-block;margin-top:10px;
+  padding:10px 14px;background:var(--primary);color:white;
+  border-radius:10px;text-decoration:none;font-weight:600;
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){ .grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:600px){ .grid{grid-template-columns:1fr;} }
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <a href="index.html" class="brand">🌐 NGO Connect</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="ngo.html">NGOs</a>
+    <a href="donate.html">Donate</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="contact.html">Contact</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+</div>
+
+<div class="container">
+
+<h1>Volunteer Opportunities</h1>
+<p style="color:var(--muted)">Find ways to contribute your time, skills, and passion.</p>
+
+<!-- Search -->
+<div class="search-box">
+  <input id="searchInput" type="text" placeholder="Search NGOs...">
+  <button onclick="searchNGO()">Search</button>
+</div>
+
+<!-- GRID OF VOLUNTEERING OPTIONS -->
+<div class="grid" id="ngoGrid">
+
+  <div class="card">
+    <h3>📘 Pratham</h3>
+    <p>Volunteer as a teaching assistant or help in education programs.</p>
+    <a class="btn" href="https://www.pratham.org/get-involved/" target="_blank">Volunteer</a>
+  </div>
+
+  <div class="card">
+    <h3>🌍 UNICEF</h3>
+    <p>Help spread awareness and participate in campaigns for children globally.</p>
+    <a class="btn" href="https://www.unicef.org/take-action" target="_blank">Volunteer</a>
+  </div>
+
+  <div class="card">
+    <h3>🏥 Red Cross</h3>
+    <p>Support disaster response, medical camps, and humanitarian relief efforts.</p>
+    <a class="btn" href="https://www.redcross.org/volunteer/become-a-volunteer.html" target="_blank">Volunteer</a>
+  </div>
+
+  <div class="card">
+    <h3>🧡 CRY India</h3>
+    <p>Work for children's rights, awareness drives, and event assistance.</p>
+    <a class="btn" href="https://www.cry.org/volunteer/" target="_blank">Volunteer</a>
+  </div>
+
+  <div class="card">
+    <h3>👶 Save the Children</h3>
+    <p>Join campaigns for child protection, education, and emergency relief.</p>
+    <a class="btn" href="https://www.savethechildren.net/take-action/volunteer" target="_blank">Volunteer</a>
+  </div>
+
+  <div class="card">
+    <h3>🩺 WHO</h3>
+    <p>Participate in health awareness, global campaigns, and community support.</p>
+    <a class="btn" href="https://www.who.int/about/careers/internships" target="_blank">Volunteer</a>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+  
+  if (!localStorage.getItem("loggedInUser")) {
+      // User is NOT logged in → send to login page
+      window.location.href = "login.html";
+  }
+
+
+/* ---- Dark/Light Mode ---- */
+function toggleTheme(){
+  let html = document.documentElement;
+  let current = html.getAttribute("data-theme");
+  html.setAttribute("data-theme", current === "light" ? "dark" : "light");
+}
+
+/* ---- Search Function ---- */
+function searchNGO(){
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card=>{
+    card.style.display = card.innerText.toLowerCase().includes(input) ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
+
